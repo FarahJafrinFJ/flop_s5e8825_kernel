@@ -3,7 +3,7 @@
 # FloppyKernel — Exynos 1280 (`s5e8825`)
 ### SukiSU-Nova • SuSFS • Seccomp Filter Enabled
 
-**`Linux 5.10`** • **`Root: SukiSU-Nova + SuSFS`** • **`Seccomp: Filter (Active)`** • **[`License: GPLv2`](COPYING)**
+**Linux 5.10`** • **Root: SukiSU-Nova + SuSFS`** • **Seccomp: Filter (Active)`** • **[`License: GPLv2`](COPYING)**
 
 A custom build of **[FloppyKernel (`s5e8825`)](https://github.com/FlopKernel-Series/flop_s5e8825_kernel)** for Samsung Exynos 1280 devices, integrated with **SukiSU-Nova**, **SuSFS** inline hooks, and **Seccomp Filter (`SECCOMP_MODE_FILTER`)** kept active for the root manager.
 
