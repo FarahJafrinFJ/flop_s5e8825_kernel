@@ -134,7 +134,7 @@ for arg in "$@"; do
         DO_KSU=1
     fi
     if [[ "$arg" == *s* ]]; then
-        log_info "BakaSU argument passed, a BakaSU build will be made"
+        log_info "SukiSU-Nova argument passed, a SukiSU-Nova build will be made"
         DO_SUKI=1
     fi
     if [[ "$arg" == *f* ]]; then
@@ -205,8 +205,8 @@ if [ "$DO_KSU" == "1" ]; then
     FK_TYPE="KSUNext-SUSFS"
     FK_TYPE_SHORT="KN"
 elif [ "$DO_SUKI" == "1" ]; then
-    FK_TYPE="BakaSU-SUSFS"
-    FK_TYPE_SHORT="BK"
+    FK_TYPE="SukiSU-Nova-SUSFS"
+    FK_TYPE_SHORT="SN"
 elif [ "$DO_FINASU" == "1" ]; then
     FK_TYPE="FinaSU-SUSFS"
     FK_TYPE_SHORT="FS"

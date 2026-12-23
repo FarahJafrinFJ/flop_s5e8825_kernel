@@ -1919,36 +1919,12 @@ static int do_execveat_common(int fd, struct filename *filename,
 {
 	struct linux_binprm *bprm;
 	int retval;
-#ifdef CONFIG_KSU_SUSFS
-	bool is_su_session = false;
-	bool is_ksu_preinit_session = false;
-	int preinit_fd = 0;
-#endif
 
 	if (IS_ERR(filename))
 		return PTR_ERR(filename);
 
 #ifdef CONFIG_KSU_SUSFS
-	if (likely(susfs_is_current_proc_no_su()))
-		goto orig_flow;
-
-	if (static_branch_likely(&ksu_su_compat_enabled)) {
-		if (static_branch_unlikely(&susfs_is_sdcard_android_data_not_decrypted)) {
-			is_su_session = !ksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);
-		} else {
-			is_su_session = !ksu_handle_execveat_sucompat(&fd, &filename, &argv, &envp, &flags);
-		}
-	}
-
-	if (unlikely(current->pid == 1) && !is_su_session) {
-		if (fd == AT_FDCWD || !(flags & AT_EMPTY_PATH)) {
-			preinit_fd = ksu_setup_preinit_file(&filename, &argv);
-			if (preinit_fd > 0)
-				is_ksu_preinit_session = true;
-		}
-	}
-
-orig_flow:
+	ksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);
 #elif defined(KSU_MANUAL_HOOK_SITES)
 	ksu_handle_execveat(&fd, &filename, &argv, &envp, &flags);
 #endif // #ifdef CONFIG_KSU_SUSFS
@@ -2019,20 +1995,6 @@ orig_flow:
 	}
 
 	retval = bprm_execve(bprm, fd, filename, flags);
-#ifdef CONFIG_KSU_SUSFS
-	if (unlikely(is_su_session)) {
-		(void)ksu_handle_post_execveat_sucompat(&fd, &filename, &argv, &envp, &flags, &retval);
-	}
-
-	if (unlikely(is_ksu_preinit_session)) {
-		if (ksu_preinit_handle_post_execveat(&fd, &filename, &argv, &envp, &flags, &retval, &preinit_fd)) {
-			free_bprm(bprm);
-			is_ksu_preinit_session = false;
-			goto orig_flow;
-		}
-		goto out_free;
-	}
-#endif // #ifdef CONFIG_KSU_SUSFS
 out_free:
 	free_bprm(bprm);
 

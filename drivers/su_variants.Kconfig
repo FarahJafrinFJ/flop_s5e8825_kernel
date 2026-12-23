@@ -40,7 +40,7 @@ source "drivers/finasu/kernel/Kconfig"
 endif
 
 config KSU_SUSFS
-	bool "KernelSU addon - SUSFS" if !KSU_BAKA
+	bool "KernelSU addon - SUSFS"
 	depends on KSU=y && THREAD_INFO_IN_TASK && 64BIT
 	default n
 	help

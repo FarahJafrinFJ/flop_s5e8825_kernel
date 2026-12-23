@@ -43,7 +43,7 @@ static int handle_zygote_setresuid(uid_t ruid) {
     //   ksu manager.
     // - Disable seccomp restriction for KSU manager since running with "su" will disable seccomp anyway
     if (likely(ksu_is_manager_appid_valid()) && unlikely(is_uid_manager(ruid))) {
-        disable_seccomp();
+        // disable_seccomp();
         pr_info("install fd for manager: %d\n", ruid);
         ksu_install_fd();
         return 0;
@@ -93,7 +93,7 @@ static int handle_zygote_next_setresuid(uid_t ruid) {
     //   ksu manager.
     // - Disable seccomp restriction for KSU manager since running with "su" will disable seccomp anyway
     if (likely(ksu_is_manager_appid_valid()) && unlikely(is_uid_manager(ruid))) {
-        disable_seccomp();
+        // disable_seccomp();
         pr_info("install fd for manager: %d\n", ruid);
         ksu_install_fd();
         return 0;
@@ -158,7 +158,7 @@ static int ksu_task_fix_setuid(struct cred *new, const struct cred *old, int fla
     old_uid = old->uid.val;
 
     if (unlikely(is_uid_manager(new_uid))) {
-        disable_seccomp();
+        // disable_seccomp();
         pr_info("install fd for manager: %d\n", new_uid);
         ksu_install_fd();
         return 0;

@@ -2,6 +2,7 @@ menu "KernelSU"
 
 config KSU
 	bool "KernelSU function support"
+        depends on KSU_BAKA
 	default y
 	help
 	  Enable kernel-level root privileges on Android System.
@@ -34,13 +35,7 @@ config KPM
     select KALLSYMS_ALL
 
 menu "KernelSU - SUSFS"
-config KSU_SUSFS
-	bool "KernelSU addon - SUSFS"
-	depends on KSU
-	depends on THREAD_INFO_IN_TASK
-	default y
-	help
-	  Patch and Enable SUSFS to kernel with KernelSU.
+# KSU_SUSFS defined in drivers/su_variants.Kconfig
 
 config KSU_SUSFS_SUS_PATH
 	bool "Enable to hide suspicious path"

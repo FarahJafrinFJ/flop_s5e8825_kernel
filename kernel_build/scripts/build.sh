@@ -124,6 +124,7 @@ build() {
     fi
 
 
+    run_make -j$(nproc --all) O=$OUTDIR ARCH=arm64 headers_install
     echo -e "\n$(log_info "Starting compilation...")\n"
 
     if [ "$DO_QUIET" = "1" ]; then
